@@ -12,30 +12,28 @@
  * "authenticate.config.inc.php", otherwise the request will be denied.
  *
  * Please do not use safe passwords used for other tasks, these will be transmitted over
- * the network without encryption and can therefore be sniffed. 
+ * the network without encryption and can therefore be sniffed.
  */
 
 require_once __DIR__ . '/config/general.config.inc.php';
 require_once __DIR__ . '/config/authenticate.config.inc.php';
 
-$getUser = $_GET["UserID"];
-$getPass = $_GET["Password"];
+$getUser   = $_GET["UserID"];
+$getPass   = $_GET["Password"];
 $getDevice = $_GET["devicename"];
-$result = FALSE;
+$result    = false;
 
-			 
-for ($i = 0; $i <= (count($authdata)-1); $i++) {
-    if ($authdata[$i]['devicename'] == $getDevice ) {
-		if (($getUser == $authdata[$i]['UserID']) and ($getPass == $authdata[$i]['Password'])) {
-			$result = TRUE;
-		}
+for ($i = 0; $i <= (count($authdata) - 1); $i++) {
+    if ($authdata[$i]['devicename'] == $getDevice) {
+        if (($getUser == $authdata[$i]['UserID']) and ($getPass == $authdata[$i]['Password'])) {
+            $result = true;
+        }
         break;
     }
 }
 
 if ($result) {
-	echo "AUTHORIZED";
+    echo "AUTHORIZED";
 } else {
-	echo "UN-AUTHORIZED";
+    echo "UN-AUTHORIZED";
 }
-?>
