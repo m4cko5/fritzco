@@ -4,7 +4,7 @@ namespace cipxml;
 
 final class Key {
     private function __construct() {}
-    
+
     const KeyPad0 = 1;
     const KeyPad1 = 2;
     const KeyPad2 = 3;
@@ -26,9 +26,9 @@ final class Key {
     const PushToTalk = 19;
     const Applications = 20;
     const Contacts = 21;
-    
+
     const _max = Key::Contacts;
-    
+
     public static function string($key){
         switch($key){
             case Key::KeyPad0: return 'KeyPad0';
@@ -66,25 +66,25 @@ class KeyItem extends XMLElement{
         $this->setURL($url);
         $this->setURLDown($url_down);
     }
-    
+
     public function setKey($key) {
         if($key && $key>Key::_max){
             throw new \InvalidArgumentException('no valid key, please use ENUM Key to specify key (e.g. Key::KeyPadStar)');
         }
         $this->key = $key;
     }
-    
+
     public function getKey() {
         return $this->key;
     }
-    
+
     public function setURL($url) {
         if($url && strlen($url)>256){
             throw new \LengthException('URL must have not more than 256 characters');
         }
         $this->url = $url;
     }
-    
+
     public function setURLDown($url_down) {
         if($url_down && strlen($url_down)>256){
             throw new \LengthException('URL must have not more than 256 characters');
@@ -96,7 +96,7 @@ class KeyItem extends XMLElement{
     public function toXML(\DOMNode $domNode){
         $root = $domNode->ownerDocument->createElement('KeyItem');
         $domNode->appendChild($root);
-        
+
         if($this->key){
             $key = $root->ownerDocument->createElement('Key');
             $key_text = $domNode->ownerDocument->createTextNode(Key::string($this->key));

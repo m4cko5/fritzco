@@ -4,13 +4,13 @@ namespace cipxml;
 
 final class KeypadTarget {
     private function __construct() {}
-    
+
     const application = 1;
     const applicationCall = 2;
     const activeCall = 3;
-    
+
     const _max = KeypadTarget::activeCall;
-    
+
     public static function string($keypadTarget){
         switch($keypadTarget){
             case KeypadTarget::application: return 'application';
@@ -38,7 +38,7 @@ class CiscoIPPhoneDisplayableType extends XMLElement{
         }
         $this->title = $title;
     }
-    
+
     public function setPrompt($prompt) {
         if($prompt && strlen($prompt)>32){
             throw new \LengthException('Prompt must have not more than 32 characters');
@@ -55,7 +55,7 @@ class CiscoIPPhoneDisplayableType extends XMLElement{
         }
         $this->softkey_items[$softkey_item->getPosition()-1] = $softkey_item;
     }
-    
+
     public function addKeyItem(KeyItem $key_item, $replace=true) {
         if($replace){
             for($i=0; $i<count($this->key_items); ++$i){
@@ -91,21 +91,21 @@ class CiscoIPPhoneDisplayableType extends XMLElement{
         }
         $this->onAppFocusLost = $onAppFocusLost;
     }
-    
+
     public function setOnAppFocusGained($onAppFocusGained) {
         if($onAppFocusGained && (strlen($onAppFocusGained)<1 || strlen($onAppFocusGained)>256)){
             throw new \LengthException('onAppFocusGained must be at least 1 character, but not more than 256 characters');
         }
         $this->onAppFocusGained = $onAppFocusGained;
     }
-    
+
     public function setOnAppMinimized($onAppMinimized) {
         if($onAppMinimized && (strlen($onAppMinimized)<1 || strlen($onAppMinimized)>256)){
             throw new \LengthException('onAppMinimized must be at least 1 character, but not more than 256 characters');
         }
         $this->onAppMinimized = $onAppMinimized;
     }
-    
+
     public function setOnAppClosed($onAppClosed) {
         if($onAppClosed && (strlen($onAppClosed)<1 || strlen($onAppClosed)>256)){
             throw new \LengthException('onAppClosed must be at least 1 character, but not more than 256 characters');

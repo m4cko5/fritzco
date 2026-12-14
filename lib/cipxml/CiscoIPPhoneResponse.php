@@ -3,7 +3,7 @@
 namespace cipxml;
 
 class CiscoIPPhoneResponse extends XMLElement{
-    protected $response_items = array();    
+    protected $response_items = array();
 
     public function addResponseItem(ResponseItem $response_item) {
         if(count($this->response_items)>=3){
@@ -15,18 +15,18 @@ class CiscoIPPhoneResponse extends XMLElement{
     public function toXML(\DOMNode $domDoc){
         $root = $domDoc->createElement('CiscoIPPhoneResponse');
         $domDoc->appendChild($root);
-        
+
         foreach ($this->response_items as $response_item) {
             $response_item->toXML($root);
         }
         return $domDoc;
     }
-    
+
     public static function XMLfactory($string)
     {
         $doc = new \DOMDocument();
         $doc->loadXML($string);
-    
+
         $responses = $doc->getElementsByTagName('CiscoIPPhoneResponse');
         foreach( $responses as $response ){
             $return = new CiscoIPPhoneResponse();

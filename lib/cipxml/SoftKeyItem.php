@@ -14,32 +14,32 @@ class SoftKeyItem extends XMLElement{
         $this->setURL($url);
         $this->setURLDown($url_down);
     }
-    
+
     public function setName($name) {
         if($name && strlen($name)>32){
             throw new \LengthException('Name must have not more than 32 characters');
         }
         $this->name = $name;
     }
-    
+
     public function setPosition($position) {
         if($position && ($position<1 || $position>8)){
             throw new \OutOfRangeException('Position must be betwee 1 and 8');
         }
         $this->position = $position;
     }
-    
+
     public function getPosition() {
         return $this->position;
     }
-    
+
     public function setURL($url) {
         if($url && strlen($url)>256){
             throw new \LengthException('URL must have not more than 256 characters');
         }
         $this->url = $url;
     }
-    
+
     public function setURLDown($url_down) {
         if($url_down && strlen($url_down)>256){
             throw new \LengthException('URL must have not more than 256 characters');
@@ -51,7 +51,7 @@ class SoftKeyItem extends XMLElement{
     public function toXML(\DOMNode $domNode){
         $root = $domNode->ownerDocument->createElement('SoftKeyItem');
         $domNode->appendChild($root);
-        
+
         if($this->name){
             $name = $root->ownerDocument->createElement('Name');
             $name_text = $domNode->ownerDocument->createTextNode($this->name);

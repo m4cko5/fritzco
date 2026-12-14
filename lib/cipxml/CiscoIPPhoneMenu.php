@@ -2,7 +2,7 @@
 
 namespace cipxml;
 
-class CiscoIPPhoneMenu extends CiscoIPPhoneDisplayableType{    
+class CiscoIPPhoneMenu extends CiscoIPPhoneDisplayableType{
     protected $menu_items = array();
 
     public function __construct($title=null, $prompt=null) {
@@ -20,9 +20,9 @@ class CiscoIPPhoneMenu extends CiscoIPPhoneDisplayableType{
     public function toXML(\DOMNode $domDoc){
         $root = $domDoc->createElement('CiscoIPPhoneMenu');
         $domDoc->appendChild($root);
-        
+
         parent::toXML($root);
-        
+
         foreach ($this->menu_items as $menu_item) {
             $menu_item->toXML($root);
         }

@@ -2,7 +2,7 @@
 
 namespace cipxml;
 
-class CiscoIPPhoneInput extends CiscoIPPhoneDisplayableType{    
+class CiscoIPPhoneInput extends CiscoIPPhoneDisplayableType{
     protected $url = null;
     protected $input_items = array();
 
@@ -29,7 +29,7 @@ class CiscoIPPhoneInput extends CiscoIPPhoneDisplayableType{
     public function toXML(\DOMNode $domDoc){
         $root = $domDoc->createElement('CiscoIPPhoneInput');
         $domDoc->appendChild($root);
-        
+
         parent::toXML($root);
         if($this->url){
             $url = $root->ownerDocument->createElement('URL');

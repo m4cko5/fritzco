@@ -10,14 +10,14 @@ class DirectoryEntry extends XMLElement{
         $this->setName($name);
         $this->setTelephone($telephone);
     }
-    
+
     public function setName($name) {
         if($name && strlen($name)>32){
             throw new \LengthException('Name must have not more than 64 characters');
         }
         $this->name = $name;
     }
-    
+
     public function setTelephone($telephone, $correct=true) {
         if($correct){
             $telephone = preg_replace('/[^0-9+]/', '', $telephone);
@@ -31,7 +31,7 @@ class DirectoryEntry extends XMLElement{
     public function toXML(\DOMNode $domNode){
         $root = $domNode->ownerDocument->createElement('DirectoryEntry');
         $domNode->appendChild($root);
-        
+
         if($this->name){
             $name = $root->ownerDocument->createElement('Name');
             $name_text = $domNode->ownerDocument->createTextNode($this->name);

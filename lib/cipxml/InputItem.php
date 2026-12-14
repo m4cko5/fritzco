@@ -23,9 +23,9 @@ final class InputFlags {
     const PE = 10;
     const PU = 11;
     const PL = 12;
-    
+
     const _max = InputFlags::PL;
-    
+
     public static function string($key){
         switch($key){
             case InputFlags::A: return 'A';
@@ -56,28 +56,28 @@ class InputItem extends XMLElement{
         $this->setInputFlags($inputFlags);
         $this->setDefaultValue($defaultValue);
     }
-    
+
     public function setDisplayName($displayName) {
         if($displayName && strlen($displayName)>32){
             throw new \LengthException('DisplayName must have not more than 32 characters');
         }
         $this->displayName = $displayName;
     }
-    
+
     public function setQueryStringParam($queryStringParam) {
         if($queryStringParam && strlen($queryStringParam)>32){
             throw new \LengthException('QueryStringParam must have not more than 32 characters');
         }
         $this->queryStringParam = $queryStringParam;
     }
-    
+
     public function setInputFlags($inputFlags) {
         if(!$inputFlags || $inputFlags>InputFlags::_max){
             throw new \InvalidArgumentException('no valid inputFlags, please use ENUM InputFlags to specify inputFlags (e.g. InputFlags::AP)');
         }
         $this->inputFlags = $inputFlags;
     }
-    
+
     public function setDefaultValue($defaultValue) {
         if($defaultValue && strlen($defaultValue)>32){
             throw new \LengthException('DefaultValue must have not more than 32 characters');
@@ -88,7 +88,7 @@ class InputItem extends XMLElement{
     public function toXML(\DOMNode $domNode){
         $root = $domNode->ownerDocument->createElement('InputItem');
         $domNode->appendChild($root);
-        
+
         if($this->displayName){
             $displayName = $root->ownerDocument->createElement('DisplayName');
             $displayName_text = $domNode->ownerDocument->createTextNode($this->displayName);

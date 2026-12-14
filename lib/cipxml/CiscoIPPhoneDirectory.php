@@ -2,7 +2,7 @@
 
 namespace cipxml;
 
-class CiscoIPPhoneDirectory extends CiscoIPPhoneDisplayableType{    
+class CiscoIPPhoneDirectory extends CiscoIPPhoneDisplayableType{
     protected $directory_entries = array();
 
     public function __construct($title=null, $prompt=null) {
@@ -20,9 +20,9 @@ class CiscoIPPhoneDirectory extends CiscoIPPhoneDisplayableType{
     public function toXML(\DOMNode $domDoc){
         $root = $domDoc->createElement('CiscoIPPhoneDirectory');
         $domDoc->appendChild($root);
-        
+
         parent::toXML($root);
-        
+
         foreach ($this->directory_entries as $directory_entry) {
             $directory_entry->toXML($root);
         }

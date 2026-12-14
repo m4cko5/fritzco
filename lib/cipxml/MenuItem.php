@@ -10,14 +10,14 @@ class MenuItem extends XMLElement{
         $this->setName($name);
         $this->setURL($url);
     }
-    
+
     public function setName($name) {
         if($name && strlen($name)>64){
             throw new \LengthException('Name must have not more than 64 characters');
         }
         $this->name = $name;
     }
-    
+
     public function setURL($url) {
         if($url && strlen($url)>256){
             throw new \LengthException('URL must have not more than 256 characters');
@@ -28,7 +28,7 @@ class MenuItem extends XMLElement{
     public function toXML(\DOMNode $domNode){
         $root = $domNode->ownerDocument->createElement('MenuItem');
         $domNode->appendChild($root);
-        
+
         if($this->name){
             $name = $root->ownerDocument->createElement('Name');
             $name_text = $domNode->ownerDocument->createTextNode($this->name);

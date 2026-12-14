@@ -15,14 +15,14 @@ class ResponseItem extends XMLElement{
     public function setStatus($status) {
         $this->status = $status;
     }
-    
+
     public function setData($data) {
         if(!$data || strlen($data)>4000){
             throw new \LengthException('Data is required and must have not more than 4000 characters');
         }
         $this->data = $data;
     }
-    
+
     public function setURL($url) {
         if(!$url || strlen($url)>256){
             throw new \LengthException('URL is required and must have not more than 256 characters');
@@ -33,7 +33,7 @@ class ResponseItem extends XMLElement{
     public function toXML(\DOMNode $domNode){
         $root = $domNode->ownerDocument->createElement('ResponseItem');
         $domNode->appendChild($root);
-        
+
         if(true){
             $status = $root->ownerDocument->createAttribute('Status');
             $status->value = $this->status;

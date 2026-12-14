@@ -2,7 +2,7 @@
 
 namespace cipxml;
 
-class CiscoIPPhoneError extends XMLElement{    
+class CiscoIPPhoneError extends XMLElement{
     protected $number = null;
     protected $message = null;
 
@@ -17,7 +17,7 @@ class CiscoIPPhoneError extends XMLElement{
         }
         $this->number = $number;
     }
-    
+
     public function setMessage($message) {
         $this->message = $message;
     }
@@ -25,7 +25,7 @@ class CiscoIPPhoneError extends XMLElement{
     public function toXML(\DOMNode $domDoc){
         $root = $domDoc->createElement('CiscoIPPhoneError');
         $domDoc->appendChild($root);
-        
+
         if($this->number){
             $number = $domDoc->createAttribute('Number');
             $number->value = $this->number;
@@ -35,15 +35,15 @@ class CiscoIPPhoneError extends XMLElement{
             $text_text = $domDoc->createTextNode($this->message);
             $root->appendChild($text_text);
         }
-        
+
         return $domDoc;
     }
-    
+
     public static function XMLfactory($string)
     {
         $doc = new \DOMDocument();
         $doc->loadXML($string);
-    
+
         $errors = $doc->getElementsByTagName("CiscoIPPhoneError");
         foreach( $errors as $error ){
             $number = $error->getAttribute('Number');

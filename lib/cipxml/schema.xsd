@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Cisco Systems, Inc. (Cisco 
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Cisco Systems, Inc. (Cisco
 Systems, Inc.) -->
-<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" 
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
 attributeFormDefault="unqualified" version="3.3.4">
   <xsd:complexType name="CiscoIPPhoneExecuteItemType">
     <xsd:attribute name="Priority" use="optional">
@@ -343,9 +343,9 @@ attributeFormDefault="unqualified" version="3.3.4">
           </xsd:restriction>
         </xsd:simpleType>
       </xsd:element>
-      <xsd:element name="SoftKeyItem" type="CiscoIPPhoneSoftKeyType" minOccurs="0" 
+      <xsd:element name="SoftKeyItem" type="CiscoIPPhoneSoftKeyType" minOccurs="0"
 maxOccurs="8"/>
-      <xsd:element name="KeyItem" type="CiscoIPPhoneKeyType" minOccurs="0" 
+      <xsd:element name="KeyItem" type="CiscoIPPhoneKeyType" minOccurs="0"
 maxOccurs="32"/>
     </xsd:sequence>
     <xsd:attribute name="keypadTarget" use="optional" default="application">
@@ -408,7 +408,7 @@ maxOccurs="32"/>
   <xsd:element name="CiscoIPPhoneResponse">
     <xsd:complexType>
       <xsd:sequence>
-        <xsd:element name="ResponseItem" type="CiscoIPPhoneResponseItemType" 
+        <xsd:element name="ResponseItem" type="CiscoIPPhoneResponseItemType"
 maxOccurs="3"/>
       </xsd:sequence>
     </xsd:complexType>
@@ -449,7 +449,7 @@ maxOccurs="3"/>
                 </xsd:restriction>
               </xsd:simpleType>
             </xsd:element>
-            <xsd:element name="InputItem" type="CiscoIPPhoneInputItemType" minOccurs="0" 
+            <xsd:element name="InputItem" type="CiscoIPPhoneInputItemType" minOccurs="0"
 maxOccurs="5"/>
           </xsd:sequence>
         </xsd:extension>
@@ -461,7 +461,7 @@ maxOccurs="5"/>
       <xsd:complexContent>
         <xsd:extension base="CiscoIPPhoneDisplayableType">
           <xsd:sequence>
-            <xsd:element name="DirectoryEntry" type="CiscoIPPhoneDirectoryEntryType" 
+            <xsd:element name="DirectoryEntry" type="CiscoIPPhoneDirectoryEntryType"
 minOccurs="0" maxOccurs="32"/>
           </xsd:sequence>
         </xsd:extension>
@@ -565,7 +565,7 @@ minOccurs="0" maxOccurs="32"/>
       <xsd:complexContent>
         <xsd:extension base="CiscoIPPhoneDisplayableType">
           <xsd:sequence>
-            <xsd:element name="MenuItem" type="CiscoIPPhoneMenuItemType" minOccurs="0" 
+            <xsd:element name="MenuItem" type="CiscoIPPhoneMenuItemType" minOccurs="0"
 maxOccurs="100"/>
           </xsd:sequence>
         </xsd:extension>
@@ -577,9 +577,9 @@ maxOccurs="100"/>
       <xsd:complexContent>
         <xsd:extension base="CiscoIPPhoneDisplayableType">
           <xsd:sequence>
-            <xsd:element name="MenuItem" type="CiscoIPPhoneIconMenuItemType" minOccurs="0" 
+            <xsd:element name="MenuItem" type="CiscoIPPhoneIconMenuItemType" minOccurs="0"
 maxOccurs="32"/>
-            <xsd:element name="IconItem" type="CiscoIPPhoneIconItemType" minOccurs="0" 
+            <xsd:element name="IconItem" type="CiscoIPPhoneIconItemType" minOccurs="0"
 maxOccurs="10"/>
           </xsd:sequence>
         </xsd:extension>
@@ -591,9 +591,9 @@ maxOccurs="10"/>
       <xsd:complexContent>
         <xsd:extension base="CiscoIPPhoneDisplayableType">
           <xsd:sequence>
-            <xsd:element name="MenuItem" type="CiscoIPPhoneIconMenuItemType" minOccurs="0" 
+            <xsd:element name="MenuItem" type="CiscoIPPhoneIconMenuItemType" minOccurs="0"
 maxOccurs="32"/>
-            <xsd:element name="IconItem" type="CiscoIPPhoneIconFileItemType" minOccurs="0" 
+            <xsd:element name="IconItem" type="CiscoIPPhoneIconFileItemType" minOccurs="0"
 maxOccurs="10"/>
           </xsd:sequence>
           <xsd:attribute name="IconIndex" type="xsd:unsignedShort" use="optional"/>
@@ -654,7 +654,7 @@ maxOccurs="10"/>
                 </xsd:restriction>
               </xsd:simpleType>
             </xsd:element>
-            <xsd:element name="MenuItem" type="CiscoIPPhoneMenuItemType" minOccurs="0" 
+            <xsd:element name="MenuItem" type="CiscoIPPhoneMenuItemType" minOccurs="0"
 maxOccurs="12"/>
           </xsd:sequence>
         </xsd:extension>
@@ -690,7 +690,7 @@ maxOccurs="12"/>
                 </xsd:restriction>
               </xsd:simpleType>
             </xsd:element>
-            <xsd:element name="MenuItem" type="CiscoIPPhoneTouchAreaMenuItemType" 
+            <xsd:element name="MenuItem" type="CiscoIPPhoneTouchAreaMenuItemType"
 minOccurs="0" maxOccurs="32"/>
           </xsd:sequence>
         </xsd:extension>
