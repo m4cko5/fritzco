@@ -6,9 +6,7 @@
  * @date 2013-11-16
  */
 
-$default_uid = 'cisco';
+$default_uid  = 'cisco';
 $default_pass = 'phone';
-$default_ip = '192.168.1.33';
-$usehttps = false;
-		
-?>
+$default_ip   = '192.168.1.33';
+$usehttps     = false;

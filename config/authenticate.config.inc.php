@@ -8,18 +8,16 @@
  * @date 2013-11-16
  */
 
- // Configuration; add devices with user and password here
- 
- $authdata = array( array( 	'devicename' => 'SEPXXXXXXXXXXXX',
-							'UserID' => 'cisco', 
-							'Password' => 'phone',
-                       
-                    ),
-				array( 	'devicename' => 'SEPXXXXXXXXXXX',
-							'UserID' => 'cisco', 
-							'Password' => 'phone',
-                       
-                    )
-             );
+// Configuration; add devices with user and password here
 
-?>
+$authdata = [['devicename' => 'SEPXXXXXXXXXXXX',
+    'UserID'                   => 'cisco',
+    'Password'                 => 'phone',
+
+],
+    ['devicename' => 'SEPXXXXXXXXXXX',
+        'UserID'      => 'cisco',
+        'Password'    => 'phone',
+
+    ],
+];
